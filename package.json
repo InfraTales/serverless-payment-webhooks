@@ -1,7 +1,7 @@
 {
   "name": "serverless-payment-webhooks",
   "version": "2.0.0",
-  "description": "Payment webhooks on AWS that run exactly once: HMAC signature checks, an SQS buffer and DynamoDB idempotency. CDK, TypeScript.",
+  "description": "Payment webhooks on AWS with effectively-once processing: HMAC signature checks, an SQS buffer and DynamoDB idempotency (30-day dedupe window). CDK, TypeScript.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "engines": {

@@ -1,6 +1,8 @@
-# Payment webhooks that run exactly once
+# Payment webhooks, processed effectively once
 
 Payment providers send webhooks at least once. A timeout on their side means they send the same event again, sometimes days later, and not always in order. This stack takes those webhooks on AWS and makes sure each event changes your data once.
+
+Delivery is at-least-once; processing is effectively-once within a 30-day dedupe window. Each event ID is claimed with a conditional DynamoDB write and remembered for 30 days (`RETENTION_DAYS`), so a duplicate inside that window is skipped. A redelivery after the window expires would be processed again.
 
 It's written in AWS CDK (TypeScript). Flow tests drive the real handlers with in-memory fakes. A second suite runs the DynamoDB conditions against DynamoDB Local, and a smoke test checks a real deploy.
 
@@ -102,4 +104,4 @@ Version 1 of this repo accepted every webhook without checking the signature. It
 
 ---
 
-Created by Rahul Ladumor / InfraTales
+Created by [Rahul Ladumor](https://rahulladumor.com) / [InfraTales](https://github.com/InfraTales)
